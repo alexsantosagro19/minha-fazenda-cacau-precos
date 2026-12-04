@@ -1,0 +1,45 @@
+# Coletor da cotação do cacau.
+#
+# Onde este arquivo vai: no seu repositório do GitHub, em
+#     .github/workflows/cotacao-cacau.yml
+# e o coletar.mjs ao lado, em
+#     coletor-precos/coletar.mjs
+#
+# Os quatro segredos ficam em Settings › Secrets and variables › Actions:
+#     SUPABASE_URL        https://mfkccakqujwhzvoncrwq.supabase.co
+#     SUPABASE_ANON_KEY   a chave publicável (sb_publishable_...)
+#     ADMIN_EMAIL         o e-mail da sua conta de administrador no app
+#     ADMIN_SENHA         a senha dessa conta
+#
+# A chave SECRETA do Supabase (service_role / sb_secret) NÃO entra aqui,
+# nem em lugar nenhum fora do painel do Supabase.
+
+name: Cotação do cacau
+
+on:
+  schedule:
+    # 11h e 18h no horário da Bahia (UTC-3) — depois que as praças abrem
+    # e no fim do dia. O minuto 17 é de propósito: no minuto 0 o GitHub
+    # tem fila e o disparo atrasa.
+    - cron: '17 14 * * 1-5'
+    - cron: '17 21 * * 1-5'
+  workflow_dispatch:        # e o botão "Run workflow", para rodar na hora
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Ler a cotação e gravar no Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_SENHA: ${{ secrets.ADMIN_SENHA }}
+        run: node coletor-precos/coletar.mjs
