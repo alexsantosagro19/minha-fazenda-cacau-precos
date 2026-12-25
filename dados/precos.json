@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizadoEm": "2026-12-18T17:56:12.320Z",
+ "atualizadoEm": "2026-12-25T19:06:48.220Z",
  "atual": {
   "data": "2026-11-11",
   "ba_convencional": 246,
@@ -196,6 +196,6 @@
   "diarioEm": "2026-11-12T01:26:06.359Z",
   "dolar": "erro: https://economia.awesomeapi.com.br/json/last/USD-BRL respondeu 429",
   "conab": "ok",
-  "conabEm": "2026-12-18T17:56:12.320Z"
+  "conabEm": "2026-12-25T19:06:48.220Z"
  }
 }
